@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Razorpay Payment</title>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+  <h2>Processing Payment...</h2>
+
+  <script>
+    // Get the order_id from URL query string
+    const urlParams = new URLSearchParams(window.location.search);
+    const orderId = urlParams.get('order_id');
+
+    const options = {
+      "key": "rzp_test_R5DOpw7G8Ppihp",  // Replace with your Razorpay Key ID
+      "amount": "", // Not required if order_id is passed
+      "currency": "INR",
+      "name": "Your Company",
+      "description": "Test Transaction",
+      "order_id": orderId,
+      "handler": function (response){
+          alert("Payment Successful! Payment ID: " + response.razorpay_payment_id);
+          // Optionally redirect to a success page
+      },
+      "prefill": {
+          "name": "",
+          "email": "",
+          "contact": ""
+      },
+      "theme": {
+          "color": "#3399cc"
+      }
+    };
+
+    const rzp1 = new Razorpay(options);
+    rzp1.open();
+  </script>
+</body>
+</html>
+
+
+
